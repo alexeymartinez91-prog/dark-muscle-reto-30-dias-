@@ -104,6 +104,15 @@
       .rank-box{ text-align:right; }
       .rank-name{ font-family:"Anton",sans-serif; font-size:26px; text-transform:uppercase; color:var(--gold); line-height:1.05; }
       .rank-next{ color:var(--muted); font-size:13px; margin-top:6px; max-width:200px; }
+      .streak-lost{
+        margin-top:14px; background:var(--red-soft); border:1px solid var(--red-dark);
+        border-radius:var(--radius); padding:20px 22px;
+        display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; justify-content:space-between;
+      }
+      .streak-lost[hidden]{ display:none; }
+      .streak-lost h3{ margin:0 0 4px; font-size:19px; font-weight:800; color:#ff8fa0; }
+      .streak-lost p{ margin:0; color:var(--ink); font-size:15px; max-width:44em; }
+      .streak-lost .btn{ flex:0 0 auto; }
       @keyframes pop{ 0%{transform:scale(1)} 40%{transform:scale(1.18)} 100%{transform:scale(1)} }
       .pop{ animation:pop .45s ease; }
       @keyframes flicker{ 0%,100%{transform:scale(1) rotate(-1.5deg)} 50%{transform:scale(1.06) rotate(1.5deg)} }
@@ -334,6 +343,13 @@
             <div class="rank-next" id="rankNext">Completa el día 1 para entrar en el reto.</div>
           </div>
         </div>
+        <div class="streak-lost" id="streakLost" role="alert" hidden>
+          <div>
+            <h3 id="streakLostTitle">Perdiste tu racha</h3>
+            <p id="streakLostText"></p>
+          </div>
+          <button class="btn btn-red" id="streakLostReset" type="button">Reiniciar el reto</button>
+        </div>
       </section>
 
       <!-- TODAY -->
@@ -455,7 +471,7 @@
           </div>
           <div class="rule">
             <h3><span>02</span>La racha no perdona</h3>
-            <p>La racha cuenta días seguidos completados. Si un día queda sin sellar, la racha vuelve a cero. Los días de descanso activo también cuentan: están dentro del plan.</p>
+            <p>La racha cuenta días seguidos completados. Si un día queda sin sellar, la racha vuelve a cero y en ese ciclo ya no podrás llegar a 30/30: solo reiniciando el reto vuelves a optar al completo. Los días de descanso activo también cuentan: están dentro del plan.</p>
           </div>
           <div class="rule">
             <h3><span>03</span>Adapta, no abandones</h3>
@@ -683,21 +699,41 @@
       function save(){
         try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
       }
-      function dayIndex(){
-        var start = new Date(state.start+"T00:00:00");
-        var now = new Date(); now.setHours(0,0,0,0);
-        var diff = Math.round((now - start)/86400000) + 1;
+      /* Día del reto (1–30) para una fecha de inicio y un "hoy" dados.
+         Función pura: el test de racha la usa con datos sembrados. */
+      function dayIndexFrom(startStr, now){
+        var start = new Date(startStr+"T00:00:00");
+        var n = new Date(now.getTime()); n.setHours(0,0,0,0);
+        var diff = Math.round((n - start)/86400000) + 1;
         return Math.min(30, Math.max(1, diff));
       }
+      function dayIndex(){ return dayIndexFrom(state.start, new Date()); }
       function isDone(n){ return !!state.done[n]; }
       function doneCount(){ return Object.keys(state.done).length; }
-      /* racha actual: días seguidos completados terminando hoy o ayer */
-      function currentStreak(){
-        var cur = dayIndex();
-        var s = 0, n = isDone(cur) ? cur : cur-1;
-        while(n >= 1 && isDone(n)){ s++; n--; }
+      /* racha actual: días seguidos completados terminando hoy o ayer.
+         Función pura sobre un mapa de días sellados y el día actual. */
+      function streakFrom(doneMap, cur){
+        var s = 0, n = doneMap[cur] ? cur : cur-1;
+        while(n >= 1 && doneMap[n]){ s++; n--; }
         return s;
       }
+      function currentStreak(){ return streakFrom(state.done, dayIndex()); }
+      /* primer día ya pasado que quedó sin sellar (0 si no hay hueco) */
+      function firstGapFrom(doneMap, cur){
+        for(var n=1;n<cur;n++){ if(!doneMap[n]) return n; }
+        return 0;
+      }
+      /* Si hay un primer hueco y antes de él ardía una racha, devuelve
+         { gapDay, lost }: el día perdido y los días de racha que se fueron. */
+      function lostStreakFrom(doneMap, cur){
+        var gap = firstGapFrom(doneMap, cur);
+        if(!gap) return null;
+        var run = 0, n = gap-1;
+        while(n >= 1 && doneMap[n]){ run++; n--; }
+        if(run < 1) return null;
+        return { gapDay: gap, lost: run };
+      }
+      function lostStreakInfo(){ return lostStreakFrom(state.done, dayIndex()); }
       function bestStreak(){
         var best = 0, run = 0;
         for(var i=1;i<=30;i++){ run = isDone(i) ? run+1 : 0; if(run>best) best = run; }
@@ -711,6 +747,49 @@
       function nextRank(best){
         for(var i=0;i<RANKS.length;i++){ if(RANKS[i].dias > best) return RANKS[i]; }
         return null;
+      }
+
+      /* ================= VERIFICACIÓN: la racha se reinicia al perder un día =================
+         Test real del caso, ejecutado en cada carga contra las mismas funciones
+         puras que usa la página. Siembra un reto que empezó hace 4 días con los
+         días 1–3 sellados, avanza al día 5 (el día 4 quedó sin sellar) y afirma:
+         racha 0 y llama apagada; después sella el día 5 y afirma racha 1 y llama
+         encendida. No toca el estado ni el almacenamiento del visitante: trabaja
+         solo con el mapa sembrado. El resultado queda en window.__reto30Test,
+         en el atributo data-test-racha del body y en la consola. */
+      function runStreakLossTest(){
+        var checks = [];
+        function check(nombre, actual, esperado){
+          checks.push({ prueba:nombre, obtenido:actual, esperado:esperado, ok: actual === esperado });
+        }
+        /* Siembra: inicio hace 4 días, días 1–3 sellados. */
+        var inicio = new Date(); inicio.setHours(0,0,0,0); inicio.setDate(inicio.getDate()-4);
+        var sembrado = { 1:true, 2:true, 3:true };
+        /* Avance al día 5: el día 4 pasó sin sellarse. */
+        var cur = dayIndexFrom(todayStr(inicio), new Date());
+        check("día actual tras la siembra y el avance", cur, 5);
+        var racha0 = streakFrom(sembrado, cur);
+        check("racha tras perder el día 4", racha0, 0);
+        check("llama apagada con racha 0", racha0 > 0, false);
+        var perdida = lostStreakFrom(sembrado, cur);
+        check("primer hueco detectado en el día 4", perdida ? perdida.gapDay : 0, 4);
+        check("racha perdida que se anuncia (3 días)", perdida ? perdida.lost : 0, 3);
+        /* Sellar el día 5: nace una racha nueva. */
+        sembrado[5] = true;
+        var racha1 = streakFrom(sembrado, cur);
+        check("racha tras sellar el día 5", racha1, 1);
+        check("llama encendida con racha 1", racha1 > 0, true);
+        var superado = checks.every(function(c){ return c.ok; });
+        window.__reto30Test = { superado: superado, checks: checks };
+        document.body.setAttribute("data-test-racha", superado ? "superado" : "fallido");
+        if(window.console){
+          checks.forEach(function(c){
+            var msg = "[Reto30 · test de racha] "+c.prueba+": obtenido "+c.obtenido+", esperado "+c.esperado+" → "+(c.ok ? "OK" : "FALLO");
+            if(c.ok) console.info(msg); else console.error(msg);
+          });
+          console.info("[Reto30 · test de racha] Resultado global: "+(superado ? "SUPERADO" : "FALLIDO"));
+        }
+        return superado;
       }
 
       /* ================= DOM ================= */
@@ -774,6 +853,15 @@
         $("progressBar").setAttribute("aria-valuenow", done);
         $("doneCount").textContent = done+" de 30 días completados · Mejor racha: "+best;
         $("donePct").textContent = pct+"%";
+        /* aviso visible de racha perdida: primer hueco detectado */
+        var lost = lostStreakInfo(), lostBox = $("streakLost");
+        if(lost){
+          lostBox.hidden = false;
+          $("streakLostTitle").textContent = "Perdiste tu racha de "+lost.lost+" "+(lost.lost===1?"día":"días");
+          $("streakLostText").textContent = "El día "+lost.gapDay+" quedó sin sellar y la llama se apagó. Puedes seguir completando días en este ciclo, pero ya no podrás llegar a 30/30. La única forma de volver a optar al 30/30 es reiniciar el reto.";
+        } else {
+          lostBox.hidden = true;
+        }
         var rank = rankFor(best), next = nextRank(best);
         $("rankName").textContent = rank.nombre;
         $("rankNext").textContent = next ? ("Siguiente rango: "+next.nombre+" a los "+next.dias+" días de racha. Te faltan "+(next.dias-best)+".") : "Has alcanzado el rango máximo del reto.";
@@ -1069,28 +1157,38 @@
       nameInput.addEventListener("input", function(){
         state.name = nameInput.value; save(); drawCard(); renderCaption();
       });
-      var resetArmed = false, resetTimer = null;
-      $("resetBtn").addEventListener("click", function(){
-        if(!resetArmed){
-          resetArmed = true;
-          $("resetBtn").textContent = "¿Seguro? Toca otra vez para borrar todo";
-          $("resetNote").textContent = "Esto borra tu racha, tus días y tus tareas. Sin vuelta atrás.";
-          resetTimer = setTimeout(function(){
-            resetArmed = false;
-            $("resetBtn").textContent = "Reiniciar el reto";
-            $("resetNote").textContent = "Borra tu progreso y empieza de cero hoy.";
-          }, 5000);
-          return;
-        }
-        clearTimeout(resetTimer); resetArmed = false;
+      function doReset(){
         state = { start: todayStr(), name: state.name, done:{}, tasks:{} };
         save(); selectedDay = null; $("dayDetail").hidden = true;
-        $("resetBtn").textContent = "Reiniciar el reto";
-        $("resetNote").textContent = "Borra tu progreso y empieza de cero hoy.";
         renderAll(false);
         toast("Reto reiniciado. Día 1: hoy. A por la racha.");
-      });
+      }
+      /* Reinicio con doble toque de confirmación; lo comparten el botón de
+         las normas y el del aviso de racha perdida. */
+      function wireReset(btn, note){
+        var armed = false, timer = null;
+        btn.addEventListener("click", function(){
+          if(!armed){
+            armed = true;
+            btn.textContent = "¿Seguro? Toca otra vez para borrar todo";
+            if(note) note.textContent = "Esto borra tu racha, tus días y tus tareas. Sin vuelta atrás.";
+            timer = setTimeout(function(){
+              armed = false;
+              btn.textContent = "Reiniciar el reto";
+              if(note) note.textContent = "Borra tu progreso y empieza de cero hoy.";
+            }, 5000);
+            return;
+          }
+          clearTimeout(timer); armed = false;
+          btn.textContent = "Reiniciar el reto";
+          if(note) note.textContent = "Borra tu progreso y empieza de cero hoy.";
+          doReset();
+        });
+      }
+      wireReset($("resetBtn"), $("resetNote"));
+      wireReset($("streakLostReset"), null);
 
+      runStreakLossTest();
       renderLibrary();
       renderAll(false);
     })();
