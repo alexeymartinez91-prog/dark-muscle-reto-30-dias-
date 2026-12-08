@@ -217,6 +217,36 @@
       .btn-danger{ background:transparent; border-color:#4a2028; color:#e58a97; }
       .btn-danger:hover{ border-color:var(--red); color:#fff; }
 
+      /* ---------- BIBLIOTECA ---------- */
+      .lib-search{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px; }
+      .lib-search input{
+        flex:1 1 240px; background:var(--panel); border:1px solid var(--line); border-radius:10px; color:var(--ink);
+        padding:12px 14px; font-size:15px; font-family:inherit; min-height:48px;
+      }
+      .lib-count{ color:var(--muted); font-size:13.5px; font-weight:700; }
+      .lib-count b{ color:var(--gold); font-family:"Anton",sans-serif; font-weight:400; font-size:18px; }
+      .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+      .chip{
+        background:var(--panel); border:1px solid var(--line); color:var(--ink); border-radius:99px;
+        padding:8px 14px; font-size:13.5px; font-weight:700; min-height:38px;
+      }
+      .chip:hover{ border-color:var(--ink); }
+      .chip.active{ background:var(--red); border-color:var(--red); color:#fff; }
+      .chip small{ opacity:.75; font-weight:600; }
+      .ex-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(215px, 1fr)); gap:10px; }
+      .ex-card{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 15px; }
+      .ex-card .ex-group{ color:var(--red); font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+      .ex-card h3{ margin:5px 0 5px; font-size:15.5px; line-height:1.3; }
+      .ex-card p{ margin:0; color:var(--muted); font-size:12.5px; }
+      .ex-empty{ color:var(--muted); border:1px dashed var(--line); border-radius:12px; padding:22px; text-align:center; }
+      .arsenal{
+        margin-top:16px; background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:15px 16px;
+      }
+      .arsenal .a-label{ color:var(--gold); font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+      .arsenal p{ margin:6px 0 0; font-size:14.5px; color:var(--muted); }
+      .arsenal p b{ color:var(--ink); }
+      .arsenal a{ color:var(--gold); font-weight:700; }
+
       .ember{ position:fixed; width:7px; height:7px; border-radius:50%; background:var(--gold); pointer-events:none; z-index:60; opacity:0; }
 
       @media (max-width: 860px){
@@ -264,13 +294,15 @@
             <span>Reto oficial</span>
           </div>
           <h1 class="display">Reto<br /><span class="outline">30 días</span><br /><span class="red">sin fallar</span></h1>
-          <p class="hero-sub">30 días, 30 misiones. Entrena, come y cumple <strong>cada día</strong> para mantener viva tu racha. Un día fallado y la llama se apaga: así de simple, así de duro.</p>
+          <p class="hero-sub">30 días, 30 misiones y una biblioteca de <strong>más de 220 ejercicios distintos</strong> para variar cada sesión sin repetir siempre lo mismo. Entrena, come y cumple <strong>cada día</strong> para mantener viva tu racha. Un día fallado y la llama se apaga: así de simple, así de duro.</p>
           <div class="hero-cta">
             <a class="btn btn-red" href="#hoy">Ver mi misión de hoy</a>
+            <a class="btn btn-ghost" href="#biblioteca">Biblioteca de ejercicios</a>
             <a class="btn btn-ghost" href="#calendario">El calendario</a>
           </div>
           <div class="hero-stats">
             <div><b>30</b><small>Misiones</small></div>
+            <div><b>220+</b><small>Ejercicios</small></div>
             <div><b>5</b><small>Rangos</small></div>
             <div><b>1</b><small>Regla: no fallar</small></div>
           </div>
@@ -325,6 +357,7 @@
           </div>
           <div class="today-body">
             <ul class="task-list" id="taskList"></ul>
+            <div class="arsenal" id="todayArsenal"></div>
             <p class="frase" id="todayFrase"></p>
             <div class="today-actions">
               <button class="btn btn-red" id="completeBtn" type="button">Completar el día</button>
@@ -355,6 +388,23 @@
           <ul id="detailTasks"></ul>
           <p class="frase" id="detailFrase"></p>
         </div>
+      </section>
+
+      <!-- BIBLIOTECA -->
+      <section id="biblioteca" aria-label="Biblioteca de ejercicios">
+        <div class="sec-head">
+          <div>
+            <h2>Biblioteca: <span class="red">220+ ejercicios</span></h2>
+            <p>Cientos de ejercicios distintos, ordenados por grupo muscular y material. Úsalos como variantes de tu misión del día: cambia el ejercicio, nunca el grupo muscular ni las ganas. Busca por nombre o filtra por grupo.</p>
+          </div>
+        </div>
+        <div class="lib-search">
+          <input id="libSearch" type="search" placeholder="Buscar ejercicio… Ej.: búlgara, jalón, polea, hip thrust" aria-label="Buscar ejercicio" autocomplete="off" />
+          <span class="lib-count" id="libCount"></span>
+        </div>
+        <div class="chips" id="libChips" role="group" aria-label="Filtrar por grupo muscular"></div>
+        <div class="ex-grid" id="exGrid"></div>
+        <p class="ex-empty" id="exEmpty" hidden>Ningún ejercicio coincide con esa búsqueda. Prueba con otro nombre o limpia el filtro.</p>
       </section>
 
       <!-- RANKS -->
@@ -409,7 +459,7 @@
           </div>
           <div class="rule">
             <h3><span>03</span>Adapta, no abandones</h3>
-            <p>Si un ejercicio no te va por material o por una molestia, cámbialo por otro del mismo grupo muscular y sigue. Lo que no se negocia es presentarse.</p>
+            <p>Si un ejercicio no te va por material o por una molestia, cámbialo por otro del mismo grupo muscular de la biblioteca de ejercicios y sigue. Con más de 220 variantes, siempre hay una que encaja. Lo que no se negocia es presentarse.</p>
           </div>
           <div class="rule">
             <h3><span>04</span>Publica tu racha</h3>
@@ -567,6 +617,40 @@
                  ["Decide tu próximo objetivo y escríbelo","Volumen, definición o fuerza. La racha sigue si tú sigues."]]}
       ];
 
+      /* ================= BIBLIOTECA: 220+ EJERCICIOS ================= */
+      /* grupo: [ [nombre, material], ... ] */
+      var LIB = {
+        "Pecho": [["Press banca con barra","Barra"],["Press banca con mancuernas","Mancuernas"],["Press inclinado con barra","Barra"],["Press inclinado con mancuernas","Mancuernas"],["Press declinado con barra","Barra"],["Press declinado con mancuernas","Mancuernas"],["Press en máquina convergente","Máquina"],["Press inclinado en máquina","Máquina"],["Press en multipower","Multipower"],["Press de suelo con mancuernas","Mancuernas"],["Aperturas con mancuernas","Mancuernas"],["Aperturas en polea alta","Polea"],["Aperturas en polea baja","Polea"],["Cruce de poleas al centro","Polea"],["Contractor (pec deck)","Máquina"],["Press unilateral en polea","Polea"],["Pullover con mancuerna","Mancuernas"],["Fondos en paralelas para pecho","Peso corporal"],["Flexiones clásicas","Peso corporal"],["Flexiones con pies elevados","Peso corporal"],["Flexiones inclinadas en banco","Peso corporal"],["Flexiones arqueras","Peso corporal"],["Flexiones pliométricas","Peso corporal"],["Flexiones con palmada","Peso corporal"],["Press con mancuernas agarre neutro","Mancuernas"]],
+        "Espalda": [["Dominadas pronas","Peso corporal"],["Dominadas supinas","Peso corporal"],["Dominadas agarre neutro","Peso corporal"],["Dominadas lastradas","Peso corporal + lastre"],["Dominadas asistidas en máquina","Máquina"],["Jalón al pecho agarre ancho","Polea"],["Jalón al pecho agarre cerrado","Polea"],["Jalón al pecho agarre supino","Polea"],["Jalón unilateral en polea","Polea"],["Jalón agarre neutro en V","Polea"],["Remo con barra","Barra"],["Remo Pendlay","Barra"],["Remo Yates","Barra"],["Remo con mancuerna a una mano","Mancuernas"],["Remo en polea baja","Polea"],["Remo en máquina articulada","Máquina"],["Remo en barra T","Barra T"],["Remo Meadows","Barra"],["Remo con pecho apoyado","Mancuernas"],["Remo invertido en multipower","Multipower"],["Seal row","Mancuernas"],["Pullover en polea alta","Polea"],["Remo alto en polea","Polea"],["Rack pull","Barra"],["Hiperextensiones en banco romano","Peso corporal"],["Remo con kettlebell","Kettlebell"],["Jalón con brazos rectos","Polea"],["Remo unilateral en máquina","Máquina"]],
+        "Hombro": [["Press militar con barra","Barra"],["Press militar con mancuernas","Mancuernas"],["Press Arnold","Mancuernas"],["Press de hombro en máquina","Máquina"],["Press militar en multipower","Multipower"],["Press Z con mancuernas","Mancuernas"],["Press unilateral con mancuerna","Mancuernas"],["Press cubano","Mancuernas"],["Elevaciones laterales con mancuernas","Mancuernas"],["Elevaciones laterales en polea","Polea"],["Elevaciones laterales en máquina","Máquina"],["Elevación lateral inclinado en banco","Mancuernas"],["Elevación frontal con mancuernas","Mancuernas"],["Elevación frontal con disco","Disco"],["Elevación frontal en polea","Polea"],["Pájaros con mancuernas","Mancuernas"],["Pájaros en polea cruzada","Polea"],["Deltoide posterior en máquina","Máquina"],["Face pull","Polea"],["Remo al mentón con barra","Barra"],["Encogimientos con barra","Barra"],["Encogimientos con mancuernas","Mancuernas"],["Encogimientos en multipower","Multipower"],["Elevación lateral con banda","Banda elástica"]],
+        "Bíceps": [["Curl con barra recta","Barra"],["Curl con barra Z","Barra Z"],["Curl alterno con mancuernas","Mancuernas"],["Curl martillo","Mancuernas"],["Curl inclinado con mancuernas","Mancuernas"],["Curl concentrado","Mancuernas"],["Curl spider","Mancuernas"],["Curl en banco Scott con barra","Barra"],["Curl predicador con mancuerna","Mancuernas"],["Curl predicador en máquina","Máquina"],["Curl en polea baja","Polea"],["Curl doble bíceps en polea alta","Polea"],["Curl bayesian en polea","Polea"],["Curl de arrastre","Barra"],["Curl 21s","Barra Z"],["Curl con agarre inverso","Barra"],["Curl unilateral en polea","Polea"],["Curl en multipower","Multipower"],["Curl con banda elástica","Banda elástica"],["Curl isométrico con mancuerna","Mancuernas"]],
+        "Tríceps": [["Press cerrado con barra","Barra"],["Press JM","Barra"],["Press francés con barra Z","Barra Z"],["Press francés con mancuernas","Mancuernas"],["Rompecráneos unilateral","Mancuernas"],["Extensión en polea con cuerda","Polea"],["Extensión en polea con barra","Polea"],["Extensión sobre la cabeza en polea","Polea"],["Extensión unilateral en polea","Polea"],["Extensión de tríceps en máquina","Máquina"],["Patada de tríceps con mancuerna","Mancuernas"],["Patada de tríceps en polea","Polea"],["Fondos en paralelas para tríceps","Peso corporal"],["Fondos entre bancos","Peso corporal"],["Fondos en máquina","Máquina"],["Flexiones diamante","Peso corporal"],["Flexiones agarre cerrado","Peso corporal"],["Press Tate","Mancuernas"],["Press de suelo agarre cerrado","Barra"],["Extensión con banda elástica","Banda elástica"]],
+        "Cuádriceps": [["Sentadilla con barra","Barra"],["Sentadilla frontal","Barra"],["Sentadilla Zercher","Barra"],["Sentadilla con pausa","Barra"],["Sentadilla a cajón","Barra"],["Sentadilla en multipower","Multipower"],["Sentadilla hack","Máquina"],["Prensa de piernas 45°","Máquina"],["Prensa horizontal","Máquina"],["Prensa unilateral","Máquina"],["Extensión de cuádriceps","Máquina"],["Sentadilla búlgara","Mancuernas"],["Sentadilla búlgara en multipower","Multipower"],["Zancadas caminando","Mancuernas"],["Zancadas inversas","Mancuernas"],["Zancadas laterales","Mancuernas"],["Step-up en cajón","Mancuernas"],["Sentadilla goblet","Mancuernas"],["Sentadilla sissy","Peso corporal"],["Sentadilla con talones elevados","Barra"],["Sentadilla española","Banda elástica"],["Sentadilla sumo con mancuerna","Mancuernas"],["Sentadilla con salto","Peso corporal"],["Wall sit (sentadilla en pared)","Peso corporal"],["Sentadilla con banda","Banda elástica"],["Sentadilla con mancuernas a los lados","Mancuernas"]],
+        "Femoral y glúteo": [["Peso muerto convencional","Barra"],["Peso muerto sumo","Barra"],["Peso muerto rumano con barra","Barra"],["Peso muerto rumano con mancuernas","Mancuernas"],["Peso muerto piernas rígidas","Barra"],["Peso muerto a una pierna","Mancuernas"],["Buenos días con barra","Barra"],["Hip thrust con barra","Barra"],["Hip thrust en máquina","Máquina"],["Hip thrust unilateral","Mancuernas"],["Puente de glúteo con barra","Barra"],["Frog pump","Peso corporal"],["Curl femoral tumbado","Máquina"],["Curl femoral sentado","Máquina"],["Curl femoral de pie","Máquina"],["Curl femoral con mancuerna","Mancuernas"],["Curl nórdico","Peso corporal"],["Abducción de cadera en máquina","Máquina"],["Abducción en polea","Polea"],["Patada de glúteo en polea","Polea"],["Patada de glúteo en máquina","Máquina"],["Step-up alto","Mancuernas"],["Extensión de cadera en banco romano","Peso corporal"],["Sentadilla sumo con barra","Barra"],["Zancada inversa con déficit","Mancuernas"],["Fire hydrant con banda","Banda elástica"]],
+        "Gemelo": [["Elevación de gemelo de pie en máquina","Máquina"],["Elevación de gemelo sentado","Máquina"],["Elevación de gemelo en prensa","Máquina"],["Elevación de gemelo en multipower","Multipower"],["Elevación unilateral de pie","Peso corporal"],["Elevación con mancuernas","Mancuernas"],["Elevación tipo burro","Peso corporal"],["Elevación en escalón a una pierna","Peso corporal"],["Elevación sentado con barra","Barra"],["Saltos de gemelo","Peso corporal"],["Caminata de puntillas con carga","Mancuernas"],["Elevación con banda elástica","Banda elástica"]],
+        "Core": [["Plancha frontal","Peso corporal"],["Plancha lateral","Peso corporal"],["Plancha Copenhagen","Peso corporal"],["Plancha con toque de hombro","Peso corporal"],["Crunch abdominal","Peso corporal"],["Crunch en polea alta","Polea"],["Crunch inverso","Peso corporal"],["Crunch bicicleta","Peso corporal"],["Sit-up completo","Peso corporal"],["Elevación de piernas colgado","Peso corporal"],["Elevación de rodillas colgado","Peso corporal"],["Elevación de piernas en banco","Peso corporal"],["Rueda abdominal","Rueda"],["Giro ruso","Disco / mancuerna"],["Mountain climbers","Peso corporal"],["Dead bug","Peso corporal"],["Bird dog","Peso corporal"],["Pallof press","Polea / banda"],["Hollow hold","Peso corporal"],["Levantamiento turco","Kettlebell"],["Transporte del granjero","Mancuernas"],["Transporte maleta unilateral","Mancuernas"]],
+        "Cuerpo completo": [["Burpees","Peso corporal"],["Kettlebell swing","Kettlebell"],["Clean con mancuerna","Mancuernas"],["Snatch con mancuerna","Mancuernas"],["Thruster con mancuernas","Mancuernas"],["Remo renegado","Mancuernas"],["Cargada con barra","Barra"],["Empuje de trineo","Trineo"],["Arrastre de trineo","Trineo"],["Battle ropes","Cuerdas"],["Golpeo de balón medicinal","Balón medicinal"],["Lanzamiento de balón a la pared","Balón medicinal"],["Salto al cajón","Cajón"],["Escalador cruzado","Peso corporal"],["Bear crawl (paso del oso)","Peso corporal"],["Molino con kettlebell","Kettlebell"],["Press con kettlebell","Kettlebell"],["Sentadilla con kettlebell","Kettlebell"],["Remo con kettlebell a una mano","Kettlebell"],["Peso muerto con kettlebell","Kettlebell"]]
+      };
+      var EXERCISES = [];
+      Object.keys(LIB).forEach(function(g){
+        LIB[g].forEach(function(e){ EXERCISES.push({ n:e[0], g:g, e:e[1] }); });
+      });
+      /* Grupo principal de cada día del reto (para las variantes del arsenal) */
+      var DAY_GROUPS = ["Pecho","Cuádriceps","Espalda",null,"Pecho","Femoral y glúteo",null,
+        "Pecho","Cuádriceps","Espalda",null,"Bíceps","Femoral y glúteo",null,
+        "Pecho","Cuádriceps","Espalda",null,"Hombro","Femoral y glúteo",null,
+        "Pecho","Cuádriceps","Espalda",null,"Tríceps","Femoral y glúteo",null,
+        "Cuerpo completo",null];
+      function arsenalFor(n){
+        var g = DAY_GROUPS[n-1];
+        if(!g) return null;
+        var pool = EXERCISES.filter(function(x){ return x.g === g; });
+        var a = pool[(n*3) % pool.length];
+        var b = pool[(n*3+7) % pool.length];
+        if(b === a) b = pool[(n*3+8) % pool.length];
+        return { grupo:g, a:a, b:b };
+      }
+
       var RANKS = [
         {dias:0,  nombre:"Sin rango",      desc:"La llama aún no arde."},
         {dias:1,  nombre:"Recluta",        desc:"Primer día sellado. Ya estás dentro."},
@@ -712,6 +796,16 @@
         $("todayTitle").textContent = d.t;
         $("todayFocus").textContent = d.f;
         $("todayFrase").textContent = "«"+d.frase+"»";
+        var ars = arsenalFor(cur), arsBox = $("todayArsenal");
+        if(ars){
+          arsBox.hidden = false;
+          arsBox.innerHTML = '<span class="a-label">Arsenal del día · Variantes de '+ars.grupo+'</span><p>¿Sin el material de la misión o quieres variar? Cambia el ejercicio principal por <b></b> o por <b></b>, mismo grupo muscular y mismas series. <a href="#biblioteca">Ver los 220+ ejercicios</a></p>';
+          var bs = arsBox.querySelectorAll("b");
+          bs[0].textContent = ars.a.n+" ("+ars.a.e.toLowerCase()+")";
+          bs[1].textContent = ars.b.n+" ("+ars.b.e.toLowerCase()+")";
+        } else {
+          arsBox.hidden = true; arsBox.innerHTML = "";
+        }
         var list = $("taskList"); list.innerHTML = "";
         var done = isDone(cur);
         var checked = state.tasks[cur] || [];
@@ -788,6 +882,14 @@
           li.appendChild(b); li.appendChild(document.createTextNode(" — "+t[1]));
           ul.appendChild(li);
         });
+        var arsD = arsenalFor(n);
+        if(arsD){
+          var liA = document.createElement("li");
+          var bA = document.createElement("b"); bA.textContent = "Variantes de "+arsD.grupo+": ";
+          liA.appendChild(bA);
+          liA.appendChild(document.createTextNode(arsD.a.n+" o "+arsD.b.n+" — de la biblioteca, por si quieres variar la misión."));
+          ul.appendChild(liA);
+        }
         $("detailFrase").textContent = "«"+d.frase+"»";
         renderCalendar();
         $("dayDetail").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
@@ -873,6 +975,51 @@
       }
       function renderCaption(){ $("captionBox").textContent = captionText(); }
 
+      /* ---------- Render: biblioteca ---------- */
+      var libFilter = "Todos", libQuery = "";
+      function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+      function renderLibChips(){
+        var box = $("libChips"); box.innerHTML = "";
+        var groups = ["Todos"].concat(Object.keys(LIB));
+        groups.forEach(function(g){
+          var count = g === "Todos" ? EXERCISES.length : LIB[g].length;
+          var chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip" + (libFilter === g ? " active" : "");
+          chip.setAttribute("aria-pressed", libFilter === g ? "true" : "false");
+          chip.innerHTML = "";
+          chip.appendChild(document.createTextNode(g+" "));
+          var sm = document.createElement("small"); sm.textContent = count;
+          chip.appendChild(sm);
+          chip.addEventListener("click", function(){ libFilter = g; renderLibrary(); });
+          box.appendChild(chip);
+        });
+      }
+      function renderLibrary(){
+        renderLibChips();
+        var q = norm(libQuery.trim());
+        var list = EXERCISES.filter(function(x){
+          if(libFilter !== "Todos" && x.g !== libFilter) return false;
+          if(q && norm(x.n+" "+x.g+" "+x.e).indexOf(q) === -1) return false;
+          return true;
+        });
+        var grid = $("exGrid"); grid.innerHTML = "";
+        list.forEach(function(x){
+          var card = document.createElement("div");
+          card.className = "ex-card";
+          var g = document.createElement("div"); g.className = "ex-group"; g.textContent = x.g;
+          var h = document.createElement("h3"); h.textContent = x.n;
+          var p = document.createElement("p"); p.textContent = "Material: "+x.e;
+          card.appendChild(g); card.appendChild(h); card.appendChild(p);
+          grid.appendChild(card);
+        });
+        $("exEmpty").hidden = list.length > 0;
+        $("libCount").innerHTML = "";
+        var b = document.createElement("b"); b.textContent = list.length;
+        $("libCount").appendChild(b);
+        $("libCount").appendChild(document.createTextNode(list.length === EXERCISES.length ? " ejercicios en total" : " ejercicios en esta vista · "+EXERCISES.length+" en total"));
+      }
+
       function renderAll(celebrate){
         renderStreak(celebrate); renderToday(); renderCalendar(); drawCard(); renderCaption();
       }
@@ -914,6 +1061,9 @@
         try{ document.execCommand("copy"); }catch(e){}
         ta.remove();
       }
+      $("libSearch").addEventListener("input", function(){
+        libQuery = this.value; renderLibrary();
+      });
       var nameInput = $("userName");
       nameInput.value = state.name || "";
       nameInput.addEventListener("input", function(){
@@ -941,6 +1091,7 @@
         toast("Reto reiniciado. Día 1: hoy. A por la racha.");
       });
 
+      renderLibrary();
       renderAll(false);
     })();
     </script>
