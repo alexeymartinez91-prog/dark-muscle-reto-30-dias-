@@ -275,11 +275,84 @@
         .cal-grid{ grid-template-columns:repeat(4, 1fr); }
         .hero-stats b{ font-size:24px; }
       }
+      /* ---------- PREMIUM v4: NAV, DASHBOARD, XP, BADGES, RETOS ---------- */
+      .topnav{ position:sticky; top:0; z-index:40; background:rgba(10,10,11,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+      html,body{ overflow-x:hidden; max-width:100%; }
+      .wrap{ max-width:1120px; width:100%; }
+      .hero-copy, .hero-sub, h1{ max-width:100%; overflow-wrap:break-word; }
+      .cal-grid{ width:100%; max-width:100%; }
+      .cal-grid > *{ min-width:0; }
+      .day-cell{ min-width:0; overflow:hidden; }
+      @media (max-width:860px){ .cal-grid{ grid-template-columns:repeat(5, minmax(0,1fr)) !important; } .hero-grid{ grid-template-columns:minmax(0,1fr) !important; } }
+      @media (max-width:420px){ .cal-grid{ grid-template-columns:repeat(4, minmax(0,1fr)) !important; gap:6px; } .day-cell{ padding:10px 4px 8px; } .day-cell .n{ font-size:20px; } }
+      .day-cell .t{ overflow-wrap:anywhere; }
+      .week-label{ max-width:100%; overflow-wrap:break-word; white-space:normal; }
+      .topnav-inner{ display:flex; gap:6px; flex-wrap:wrap; overflow-x:visible; scrollbar-width:none; padding:10px 0; }
+      .topnav-inner::-webkit-scrollbar{ display:none; }
+      .topnav a{ flex:0 0 auto; text-decoration:none; font-weight:800; font-size:13px; letter-spacing:.06em; text-transform:uppercase; padding:9px 13px; border-radius:99px; border:1px solid transparent; color:var(--muted); }
+      .topnav a:hover{ color:var(--ink); border-color:var(--line); }
+      .topnav a.active{ background:var(--red); color:#fff; }
+      .xp-panel{ margin-top:14px; background:var(--panel); border:1px solid #3a2f0a; border-radius:var(--radius); padding:20px 22px; display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center; background:linear-gradient(135deg,var(--panel) 60%,#1f1803 120%); }
+      .xp-big{ font-family:"Anton",sans-serif; font-size:42px; line-height:1; color:var(--gold); }
+      .xp-big small{ font-size:16px; color:var(--muted); font-family:"Archivo",sans-serif; font-weight:700; letter-spacing:.08em; }
+      .xp-bar{ height:12px; background:var(--bg); border:1px solid var(--line); border-radius:99px; overflow:hidden; margin-top:10px; }
+      .xp-bar i{ display:block; height:100%; background:linear-gradient(90deg,#8a6a14,var(--gold)); transition:width .7s ease; }
+      .xp-meta{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:var(--muted); font-weight:700; margin-top:7px; }
+      .rank-pill{ text-align:right; }
+      .rank-pill .cur{ font-family:"Anton",sans-serif; font-size:28px; color:var(--gold); text-transform:uppercase; line-height:1; }
+      .dashboard{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+      .stat-card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; position:relative; overflow:hidden; }
+      .stat-card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--red); }
+      .stat-card.gold::before{ background:var(--gold); }
+      .stat-card .label{ font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+      .stat-card .value{ font-family:"Anton",sans-serif; font-size:36px; line-height:1; margin-top:8px; }
+      .stat-card .sub{ font-size:13px; color:var(--muted); margin-top:6px; font-weight:600; }
+      .badges{ display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }
+      .badge{ border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:16px; text-align:center; opacity:.55; filter:grayscale(.6); transition:all .25s ease; }
+      .badge.unlocked{ opacity:1; filter:none; border-color:var(--gold); background:linear-gradient(160deg,var(--panel) 55%,#241b06); transform:translateY(-1px); }
+      .badge .ico{ font-size:28px; line-height:1; }
+      .badge .bname{ font-weight:800; font-size:14px; margin-top:8px; }
+      .badge .bdesc{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.4; }
+      .badge .bstate{ font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-top:8px; color:var(--gold); }
+      .badge:not(.unlocked) .bstate{ color:var(--muted); }
+      .ch-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      .ch-card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; }
+      .ch-card h3{ margin:0 0 6px; font-size:18px; }
+      .ch-card p{ color:var(--muted); margin:0; font-size:14.5px; }
+      .week-list{ display:grid; gap:10px; }
+      .week-row{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; }
+      .week-row.done{ border-color:var(--gold); background:linear-gradient(90deg,var(--panel),#1e1805); }
+      .week-row .wtitle{ font-weight:800; }
+      .week-row .wdesc{ color:var(--muted); font-size:13.5px; margin-top:3px; }
+      .week-row .reward{ font-family:"Anton",sans-serif; color:var(--gold); font-size:18px; text-align:right; line-height:1; }
+      .week-row .reward small{ display:block; font-family:"Archivo",sans-serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:5px; font-weight:700; }
+      .mini-bar{ height:8px; background:var(--bg2); border:1px solid var(--line); border-radius:99px; overflow:hidden; margin-top:10px; }
+      .mini-bar i{ display:block; height:100%; background:var(--red); }
+      .daily-extra{ margin-top:14px; border:1px dashed #5a4710; background:#171204; border-radius:12px; padding:16px; display:flex; gap:14px; align-items:flex-start; }
+      .daily-extra .de-tag{ background:var(--gold); color:#111; font-weight:900; font-size:11px; letter-spacing:.08em; text-transform:uppercase; padding:6px 8px; border-radius:6px; flex:0 0 auto; }
+      .daily-extra p{ margin:0; font-size:14.5px; }
+      .daily-extra small{ color:var(--muted); display:block; margin-top:3px; }
+      .obj-list{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+      .obj-list li{ display:flex; gap:12px; align-items:flex-start; background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:13px 14px; }
+      .obj-list li.done{ border-color:var(--green); }
+      .obj-dot{ width:22px; height:22px; border-radius:50%; border:2px solid var(--muted); flex:0 0 auto; display:grid; place-items:center; font-size:12px; margin-top:1px; }
+      li.done .obj-dot{ background:var(--green); border-color:var(--green); color:#fff; }
+      .final-panel{ background:linear-gradient(135deg,#1a0508,var(--panel) 55%,#241b06); border:1px solid var(--gold); border-radius:16px; padding:28px; text-align:center; }
+      .final-panel h3{ font-family:"Anton",sans-serif; font-size:38px; margin:0; text-transform:uppercase; }
+      .final-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:20px; text-align:left; }
+      .modal{ position:fixed; inset:0; background:rgba(0,0,0,.82); z-index:80; display:grid; place-items:center; padding:18px; }
+      .modal[hidden]{ display:none; }
+      .modal-box{ background:var(--panel); border:1px solid var(--gold); border-radius:16px; max-width:520px; width:100%; padding:28px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.6); }
+      .modal-box h3{ font-family:"Anton",sans-serif; font-size:34px; margin:0 0 8px; text-transform:uppercase; }
+      .confetti{ position:fixed; width:8px; height:12px; z-index:90; pointer-events:none; border-radius:2px; }
+      @keyframes shakePop{ 0%{transform:scale(.96)} 50%{transform:scale(1.03)} 100%{transform:scale(1)} }
+      .celebrate-pop{ animation:shakePop .5s ease; }
+      @media (max-width:860px){ .dashboard{ grid-template-columns:repeat(2,1fr);} .ch-grid{ grid-template-columns:1fr;} .xp-panel{ grid-template-columns:1fr; text-align:left;} .rank-pill{ text-align:left;} .final-grid{ grid-template-columns:repeat(2,1fr);} }
       @media (prefers-reduced-motion: reduce){
         html{ scroll-behavior:auto; }
         .flame.lit{ animation:none; }
         .pop{ animation:none; }
-        .bar i{ transition:none; }
+        .bar i, .xp-bar i{ transition:none; }
       }
     </style>
   </head>
@@ -303,17 +376,18 @@
             <span>Reto oficial</span>
           </div>
           <h1 class="display">Reto<br /><span class="outline">30 días</span><br /><span class="red">sin fallar</span></h1>
-          <p class="hero-sub">30 días, 30 misiones y una biblioteca de <strong>más de 220 ejercicios distintos</strong> para variar cada sesión sin repetir siempre lo mismo. Entrena, come y cumple <strong>cada día</strong> para mantener viva tu racha. Un día fallado y la llama se apaga: así de simple, así de duro.</p>
+          <p class="hero-sub">30 días, 30 misiones, XP, 5 rangos — <strong>Rookie a Legend</strong> — insignias y una biblioteca de <strong>más de 220 ejercicios</strong>. Entrena, recupera y cumple <strong>cada día</strong> para mantener viva tu racha y subir de rango. Un día fallado y la llama se apaga: así de simple, así de duro.</p>
           <div class="hero-cta">
             <a class="btn btn-red" href="#hoy">Ver mi misión de hoy</a>
-            <a class="btn btn-ghost" href="#biblioteca">Biblioteca de ejercicios</a>
-            <a class="btn btn-ghost" href="#calendario">El calendario</a>
+            <a class="btn btn-ghost" href="#panel">Mi panel y XP</a>
+            <a class="btn btn-ghost" href="#retos">Retos semanales</a>
+            <a class="btn btn-ghost" href="#biblioteca">Biblioteca</a>
           </div>
           <div class="hero-stats">
             <div><b>30</b><small>Misiones</small></div>
             <div><b>220+</b><small>Ejercicios</small></div>
-            <div><b>5</b><small>Rangos</small></div>
-            <div><b>1</b><small>Regla: no fallar</small></div>
+            <div><b>5</b><small>Rangos XP</small></div>
+            <div><b>10</b><small>Insignias</small></div>
           </div>
         </div>
         <div class="hero-art">
@@ -321,6 +395,10 @@
         </div>
       </div>
     </header>
+
+    <nav class="topnav" aria-label="Navegación del reto"><div class="wrap"><div class="topnav-inner" id="topNav">
+      <a href="#panel">Panel</a><a href="#hoy">Hoy</a><a href="#calendario">Calendario</a><a href="#retos">Retos</a><a href="#biblioteca">Biblioteca</a><a href="#rangos">Rangos e insignias</a><a href="#compartir">Compartir</a>
+    </div></div></nav>
 
     <main class="wrap">
       <!-- STREAK -->
@@ -350,6 +428,36 @@
           </div>
           <button class="btn btn-red" id="streakLostReset" type="button">Reiniciar el reto</button>
         </div>
+
+        <!-- XP PANEL -->
+        <div class="xp-panel" aria-label="Tu experiencia y rango">
+          <div>
+            <div class="flame-label">Experiencia total · Sin duplicados: la XP se calcula desde tus días sellados</div>
+            <div class="xp-big"><span id="xpTotal">0</span> <small>XP</small></div>
+            <div class="xp-bar" role="progressbar" aria-label="Progreso al siguiente rango" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xpBarWrap"><i id="xpFill" style="width:0%"></i></div>
+            <div class="xp-meta"><span id="xpCurrentRankLabel">Rookie · 0 XP</span><span id="xpNextLabel">Siguiente: Warrior a los 600 XP</span></div>
+          </div>
+          <div class="rank-pill">
+            <div class="flame-label">Rango actual</div>
+            <div class="cur" id="xpRankName">Rookie</div>
+            <div class="rank-next" id="xpRankNext" style="max-width:240px">Te faltan 600 XP para Warrior.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD / PANEL DE ESTADÍSTICAS -->
+      <section id="panel" aria-label="Panel de estadísticas">
+        <div class="sec-head"><div><h2>Tu <span class="red">panel</span></h2><p>Todo tu progreso en un vistazo. Se actualiza solo cada vez que sellas un día o marcas el reto extra. Sin ranking global inventado: esto es tu progreso real en este dispositivo.</p></div></div>
+        <div class="dashboard">
+          <div class="stat-card"><div class="label">Días completados</div><div class="value" id="statDone">0<span style="font-size:18px;color:var(--muted)"> /30</span></div><div class="sub" id="statDoneSub">Empieza hoy con el día 1</div></div>
+          <div class="stat-card gold"><div class="label">Cumplimiento</div><div class="value" id="statPct">0%</div><div class="sub" id="statPctSub">Objetivo: 100% · 30 de 30</div></div>
+          <div class="stat-card"><div class="label">Racha actual</div><div class="value" id="statStreak">0</div><div class="sub" id="statStreakSub">La llama se mantiene cumpliendo hoy</div></div>
+          <div class="stat-card gold"><div class="label">Mejor racha</div><div class="value" id="statBest">0</div><div class="sub" id="statBestSub">Tu récord personal en este ciclo</div></div>
+          <div class="stat-card"><div class="label">Misiones pendientes</div><div class="value" id="statPending">30</div><div class="sub" id="statPendingSub">Incluye entreno y recuperación activa</div></div>
+          <div class="stat-card gold"><div class="label">XP acumulada</div><div class="value" id="statXP">0</div><div class="sub">100 XP entreno · 70 XP recuperación · +20 reto extra · +150 semana perfecta</div></div>
+          <div class="stat-card"><div class="label">Semanas perfectas</div><div class="value" id="statWeeks">0<span style="font-size:18px;color:var(--muted)"> /4</span></div><div class="sub">7 de 7 en una semana = recompensa</div></div>
+          <div class="stat-card gold"><div class="label">Insignias</div><div class="value" id="statBadges">0<span style="font-size:18px;color:var(--muted)"> /10</span></div><div class="sub" id="statBadgesSub">Desbloquea cumpliendo, no comprando</div></div>
+        </div>
       </section>
 
       <!-- TODAY -->
@@ -373,6 +481,11 @@
           </div>
           <div class="today-body">
             <ul class="task-list" id="taskList"></ul>
+            <div class="daily-extra" id="dailyExtra">
+              <span class="de-tag">Reto del día · +20 XP</span>
+              <div style="flex:1"><p id="dailyExtraText">—</p><small id="dailyExtraHint">Opcional. Márcalo si lo cumples: suma XP solo si sellas el día.</small></div>
+              <button class="btn btn-ghost" id="dailyExtraBtn" type="button" style="min-height:42px;padding:8px 14px">Marcar reto extra</button>
+            </div>
             <div class="arsenal" id="todayArsenal"></div>
             <p class="frase" id="todayFrase"></p>
             <div class="today-actions">
@@ -406,6 +519,29 @@
         </div>
       </section>
 
+      <!-- SISTEMA DE RETOS -->
+      <section id="retos" aria-label="Sistema de retos">
+        <div class="sec-head"><div><h2>Sistema de <span class="red">retos</span></h2><p>Retos diarios, semanales y objetivos especiales. Los días marcados como recuperación activa cuentan igual para la racha: descansar bien también es cumplir.</p></div></div>
+        <div class="ch-grid">
+          <div class="ch-card">
+            <div class="flame-label" style="margin-bottom:8px">Cómo funciona hoy</div>
+            <h3 id="chTodayTitle">Reto diario</h3>
+            <p id="chTodayDesc">Completa las 3 tareas de hoy y, si quieres, el reto extra por +20 XP. Al sellar el día, la XP se suma una sola vez.</p>
+            <div class="mini-bar"><i id="chTodayBar" style="width:0%"></i></div>
+            <p style="margin-top:8px;font-size:13px" id="chTodayMeta">0 de 3 tareas</p>
+            <p style="margin-top:12px;font-size:13.5px;color:var(--gold);font-weight:700" id="chRecoveryNote"></p>
+          </div>
+          <div class="ch-card">
+            <div class="flame-label" style="margin-bottom:8px">Objetivos especiales</div>
+            <h3>Metas del ciclo completo</h3>
+            <ul class="obj-list" id="objList" style="margin-top:14px"></ul>
+          </div>
+        </div>
+        <h3 style="margin:22px 0 12px;font-size:18px">Retos semanales · Recompensa por semana entera</h3>
+        <div class="week-list" id="weekList"></div>
+        <p class="today-note" style="margin-top:12px">Recompensa real y verificable: cada semana con 7 de 7 días sellados suma +150 XP automáticos y desbloquea su insignia semanal. Sin semana perfecta, no hay bonus: no se puede duplicar ni reclamar dos veces porque la XP se recalcula desde tus días completados.</p>
+      </section>
+
       <!-- BIBLIOTECA -->
       <section id="biblioteca" aria-label="Biblioteca de ejercicios">
         <div class="sec-head">
@@ -423,15 +559,37 @@
         <p class="ex-empty" id="exEmpty" hidden>Ningún ejercicio coincide con esa búsqueda. Prueba con otro nombre o limpia el filtro.</p>
       </section>
 
-      <!-- RANKS -->
+      <!-- RANKS + INSIGNIAS -->
       <section id="rangos" aria-label="Rangos del reto">
         <div class="sec-head">
           <div>
             <h2>Rangos <span class="red">Dark Muscle</span></h2>
-            <p>Tu rango sube con tu mejor racha. No se compra: se entrena.</p>
+            <p>5 rangos por XP: Rookie, Warrior, Elite, Master y Legend. La XP sale solo de días sellados, retos extra y semanas perfectas. No se compra: se entrena.</p>
           </div>
         </div>
         <div class="ranks" id="rankGrid"></div>
+        <h3 style="margin:26px 0 6px;font-size:20px">Insignias desbloqueables</h3>
+        <p style="color:var(--muted);margin:0 0 14px;max-width:46em">Se desbloquean automáticamente cuando cumples la condición. Quedan guardadas con tu progreso en este dispositivo.</p>
+        <div class="badges" id="badgeGrid"></div>
+      </section>
+
+      <!-- PANTALLA FINAL -->
+      <section id="final" aria-label="Resultado final" hidden>
+        <div class="final-panel" id="finalPanel">
+          <div class="flame-label">Pantalla final · Reto completado</div>
+          <h3>¡Leyenda Dark Muscle!</h3>
+          <p style="color:var(--muted);max-width:42em;margin:10px auto 0">Has cerrado los 30 días. Estas son tus estadísticas personales reales de este ciclo, listas para compartir.</p>
+          <div class="final-grid">
+            <div class="stat-card"><div class="label">Días</div><div class="value" id="finalDone">30/30</div><div class="sub">100% de cumplimiento</div></div>
+            <div class="stat-card gold"><div class="label">XP final</div><div class="value" id="finalXP">0</div><div class="sub" id="finalRank">Rango Legend</div></div>
+            <div class="stat-card"><div class="label">Mejor racha</div><div class="value" id="finalBest">0</div><div class="sub">Días seguidos</div></div>
+            <div class="stat-card gold"><div class="label">Insignias</div><div class="value" id="finalBadges">0/10</div><div class="sub">Desbloqueadas</div></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px">
+            <button class="btn btn-red" id="finalShareBtn" type="button">Descargar tarjeta final premium</button>
+            <a class="btn btn-ghost" href="#compartir">Ver tarjeta para Instagram</a>
+          </div>
+        </div>
       </section>
 
       <!-- SHARE -->
@@ -439,7 +597,7 @@
         <div class="sec-head">
           <div>
             <h2>Comparte <span class="red">tu racha</span></h2>
-            <p>Descarga tu tarjeta en formato historia y súbela a Instagram. Que se vea quién no falla.</p>
+            <p>Descarga tu tarjeta vertical 4:5 y súbela a Instagram. Que se vea quién no falla.</p>
           </div>
         </div>
         <div class="share-grid">
@@ -447,7 +605,7 @@
             <canvas id="shareCanvas" width="1080" height="1350" aria-label="Vista previa de tu tarjeta del reto"></canvas>
           </div>
           <div class="share-copy">
-            <p>La tarjeta se actualiza sola con tu racha, tu día actual y tu rango. Descárgala cada día que completes una misión y mantén la presión pública: eso también es parte del reto.</p>
+            <p>Tarjeta premium 1080×1350 (vertical 4:5, ideal para publicaciones de Instagram y adaptable a historias): se actualiza sola con tu racha, tu XP, tu rango, tu % y tus insignias. Descárgala cada día que completes una misión y mantén la presión pública: eso también es parte del reto.</p>
             <div class="btn-row">
               <button class="btn btn-red" id="downloadCard" type="button">Descargar tarjeta</button>
               <button class="btn btn-ghost" id="copyCaption" type="button">Copiar texto para Instagram</button>
@@ -481,10 +639,18 @@
             <h3><span>04</span>Publica tu racha</h3>
             <p>Comparte tu tarjeta al completar el día. La vergüenza de romper la racha en público es el mejor pre-entreno.</p>
           </div>
+          <div class="rule">
+            <h3><span>05</span>XP sin trampas</h3>
+            <p>100 XP por día de entreno, 70 XP por recuperación activa, +20 XP si marcas el reto extra y +150 XP por semana perfecta. La XP se calcula desde tus días sellados: sellar dos veces el mismo día no suma dos veces.</p>
+          </div>
+          <div class="rule">
+            <h3><span>06</span>Tu progreso se guarda aquí</h3>
+            <p>Racha, XP, insignias y tareas se guardan en este dispositivo y se mantienen al cerrar y volver a abrir la página. Si cambias de móvil o borras los datos del navegador, el progreso no viaja contigo.</p>
+          </div>
         </div>
         <div class="danger-zone">
           <button class="btn btn-danger" id="resetBtn" type="button">Reiniciar el reto</button>
-          <span class="today-note" id="resetNote">Borra tu progreso y empieza de cero hoy.</span>
+          <span class="today-note" id="resetNote">Borra tu progreso, XP e insignias y empieza de cero hoy. Pide doble confirmación.</span>
         </div>
       </section>
     </main>
@@ -497,6 +663,15 @@
       </div>
     </footer>
 
+    <div class="modal" id="celebrationModal" hidden role="dialog" aria-modal="true" aria-labelledby="celebTitle">
+      <div class="modal-box">
+        <div style="font-size:44px" id="celebIcon">🏆</div>
+        <h3 id="celebTitle">¡Nuevo rango!</h3>
+        <p id="celebText" style="color:var(--muted)"></p>
+        <div id="celebStats" style="text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14.5px"></div>
+        <button class="btn btn-red" id="celebClose" type="button" style="width:100%">Seguir entrenando</button>
+      </div>
+    </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
@@ -667,13 +842,38 @@
         return { grupo:g, a:a, b:b };
       }
 
+      /* ===== PROGRESIÓN PREMIUM: 5 rangos por XP ===== */
       var RANKS = [
-        {dias:0,  nombre:"Sin rango",      desc:"La llama aún no arde."},
-        {dias:1,  nombre:"Recluta",        desc:"Primer día sellado. Ya estás dentro."},
-        {dias:7,  nombre:"Constante",      desc:"Una semana sin fallar."},
-        {dias:14, nombre:"Disciplinado",   desc:"Dos semanas. Esto ya es serio."},
-        {dias:21, nombre:"Máquina",        desc:"Tres semanas de racha viva."},
-        {dias:30, nombre:"Leyenda Dark Muscle", desc:"30 de 30. Sin excusas."}
+        {xp:0,    nombre:"Rookie",  desc:"Acabas de entrar. Enciende la llama y suma tus primeros XP."},
+        {xp:600,  nombre:"Warrior", desc:"Ya no negocias contigo. Cumples y avanzas."},
+        {xp:1300, nombre:"Elite",   desc:"Más de la mitad del camino con nivel élite."},
+        {xp:2100, nombre:"Master",  desc:"Dominas rutina, recuperación y cabeza."},
+        {xp:2900, nombre:"Legend",  desc:"Cerca del 30/30. Leyenda Dark Muscle."}
+      ];
+      var DAILY_EXTRA = [
+        "50 sentadillas con peso corporal repartidas como quieras","2 litros de agua antes de las 20:00","10 min de movilidad de cadera y hombro","Sin móvil durante el entreno entero","Prepara la proteína de mañana hoy","Camina 2.000 pasos extra tras cenar","Foto de postura: practica expansión dorsal 3×30s",
+        "Una serie extra en tu ejercicio principal","Revisa tu técnica grabándote en vídeo","Duerme 30 min antes de lo habitual","Cero ultraprocesados en todo el día","12.000 pasos en el día","Anota pesos y reps de toda la sesión","Estira gemelo y femoral 8 minutos",
+        "Última serie en rest-pause en un ejercicio","Sin azúcar añadido hoy: revisa etiquetas","5 series de dominadas o jalón al máximo técnico","Baño o ducha caliente + cena completa","Eleva talones: 100 reps de gemelo en el día","Hip thrust: busca tu mejor serie del reto","Vídeo de posing de 30 segundos",
+        "Serie top en tu básico: apunta peso y reps","Supera tu marca de pasos de ayer","Compara una foto con el día 1","Día limpio: proteína en cada comida","Curl + tríceps: 3 rondas de bombeo final","Última pierna: termina con 10 min en cuesta","Posing completo grabado en vídeo","Circuito final: anota todos tus totales","Entreno libre: repite tu sesión favorita y compártela"
+      ];
+      var BADGES = [
+        {id:"first", ico:"🔥", name:"Primer Paso", desc:"Sella tu primer día"},
+        {id:"xp1000", ico:"⚡", name:"1.000 XP", desc:"Alcanza 1.000 XP"},
+        {id:"week1", ico:"🏅", name:"Semana 1 Perfecta", desc:"7 de 7 en la semana 1"},
+        {id:"streak7", ico:"🎯", name:"Racha 7", desc:"7 días seguidos sin fallar"},
+        {id:"half", ico:"💎", name:"Mitad del Camino", desc:"15 días completados"},
+        {id:"weekAll", ico:"👑", name:"Mes Perfecto", desc:"Las 4 semanas perfectas"},
+        {id:"train15", ico:"🏋️", name:"Hierro 15", desc:"15 días de entreno completados"},
+        {id:"rest5", ico:"🌿", name:"Recuperador", desc:"5 días de recuperación activa"},
+        {id:"xp2500", ico:"🚀", name:"2.500 XP", desc:"Alcanza 2.500 XP"},
+        {id:"legend", ico:"🏆", name:"Legend 30/30", desc:"Completa los 30 días"}
+      ];
+      var SPECIAL_OBJECTIVES = [
+        {id:"obj7", label:"Completa 7 días en total", target:function(c){ return c.done>=7; }, prog:function(c){ return c.done+"/7 días"; }},
+        {id:"objStreak14", label:"Logra una racha de 14 días", target:function(c){ return c.best>=14; }, prog:function(c){ return "Mejor racha: "+c.best+"/14"; }},
+        {id:"objWeeks2", label:"Consigue 2 semanas perfectas", target:function(c){ return c.weeks>=2; }, prog:function(c){ return c.weeks+"/2 semanas"; }},
+        {id:"objXP2000", label:"Alcanza 2.000 XP", target:function(c){ return c.xp>=2000; }, prog:function(c){ return c.xp+"/2.000 XP"; }},
+        {id:"obj30", label:"Cierra el reto 30/30", target:function(c){ return c.done>=30; }, prog:function(c){ return c.done+"/30 días"; }}
       ];
 
       /* ================= ESTADO ================= */
@@ -691,10 +891,17 @@
           var raw = localStorage.getItem(KEY);
           if(raw){
             var s = JSON.parse(raw);
-            if(s && s.start) return s;
+            if(s && s.start){
+              if(!s.done) s.done={};
+              if(!s.tasks) s.tasks={};
+              if(!s.bonus) s.bonus={};
+              if(typeof s.name!=="string") s.name="";
+              if(!s.seenRank) s.seenRank="Rookie";
+              return s;
+            }
           }
         }catch(e){}
-        return { start: todayStr(), name:"", done:{}, tasks:{} };
+        return { start: todayStr(), name:"", done:{}, tasks:{}, bonus:{}, seenRank:"Rookie" };
       }
       function save(){
         try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
@@ -739,15 +946,54 @@
         for(var i=1;i<=30;i++){ run = isDone(i) ? run+1 : 0; if(run>best) best = run; }
         return best;
       }
-      function rankFor(best){
-        var r = RANKS[0];
-        for(var i=0;i<RANKS.length;i++){ if(best >= RANKS[i].dias) r = RANKS[i]; }
+      /* XP determinista: se recalcula desde done+bonus, imposible duplicar sellando dos veces */
+      function xpForDay(n){ return DAYS[n-1].tipo==="rest" ? 70 : 100; }
+      function weekCompleteFrom(doneMap,w){
+        var start=(w-1)*7+1;
+        for(var n=start;n<start+7;n++){ if(!doneMap[n]) return false; }
+        return true;
+      }
+      function weeksCompleteFrom(doneMap){ var c=0; for(var w=1;w<=4;w++) if(weekCompleteFrom(doneMap,w)) c++; return c; }
+      function calculateXPFrom(doneMap, bonusMap){
+        var total=0;
+        for(var n=1;n<=30;n++) if(doneMap[n]){ total+=xpForDay(n); if(bonusMap && bonusMap[n]) total+=20; }
+        for(var w=1;w<=4;w++) if(weekCompleteFrom(doneMap,w)) total+=150;
+        var all=true; for(var k=1;k<=30;k++) if(!doneMap[k]) all=false;
+        if(all) total+=300;
+        return total;
+      }
+      function totalXP(){ return calculateXPFrom(state.done, state.bonus); }
+      function rankForXP(xp){
+        var r=RANKS[0];
+        for(var i=0;i<RANKS.length;i++){ if(xp>=RANKS[i].xp) r=RANKS[i]; }
         return r;
       }
-      function nextRank(best){
-        for(var i=0;i<RANKS.length;i++){ if(RANKS[i].dias > best) return RANKS[i]; }
+      function nextRankXP(xp){
+        for(var i=0;i<RANKS.length;i++){ if(RANKS[i].xp>xp) return RANKS[i]; }
         return null;
       }
+      /* compat: funciones antiguas ahora delegan en XP */
+      function rankFor(best){ return rankForXP(totalXP()); }
+      function nextRank(best){ return nextRankXP(totalXP()); }
+      function trainDoneCount(){ var c=0; for(var n=1;n<=30;n++) if(state.done[n] && DAYS[n-1].tipo==="train") c++; return c; }
+      function restDoneCount(){ var c=0; for(var n=1;n<=30;n++) if(state.done[n] && DAYS[n-1].tipo==="rest") c++; return c; }
+      function badgeUnlocked(b){
+        var xp=totalXP(), done=doneCount(), best=bestStreak();
+        switch(b.id){
+          case "first": return done>=1;
+          case "xp1000": return xp>=1000;
+          case "week1": return weekCompleteFrom(state.done,1);
+          case "streak7": return best>=7;
+          case "half": return done>=15;
+          case "weekAll": return weeksCompleteFrom(state.done)>=4;
+          case "train15": return trainDoneCount()>=15;
+          case "rest5": return restDoneCount()>=5;
+          case "xp2500": return xp>=2500;
+          case "legend": return done>=30;
+          default: return false;
+        }
+      }
+      function unlockedBadgesCount(){ return BADGES.filter(badgeUnlocked).length; }
 
       /* ================= VERIFICACIÓN: la racha se reinicia al perder un día =================
          Test real del caso, ejecutado en cada carga contra las mismas funciones
@@ -862,19 +1108,86 @@
         } else {
           lostBox.hidden = true;
         }
-        var rank = rankFor(best), next = nextRank(best);
+        var xp = totalXP();
+        var rank = rankForXP(xp), next = nextRankXP(xp);
         $("rankName").textContent = rank.nombre;
-        $("rankNext").textContent = next ? ("Siguiente rango: "+next.nombre+" a los "+next.dias+" días de racha. Te faltan "+(next.dias-best)+".") : "Has alcanzado el rango máximo del reto.";
+        $("rankNext").textContent = next ? ("Siguiente: "+next.nombre+" a los "+next.xp+" XP. Te faltan "+(next.xp-xp)+" XP.") : "Rango máximo Legend alcanzado.";
+        /* XP panel */
+        if($("xpTotal")) $("xpTotal").textContent = xp;
+        if($("xpRankName")) $("xpRankName").textContent = rank.nombre;
+        if($("xpCurrentRankLabel")) $("xpCurrentRankLabel").textContent = rank.nombre+" · "+xp+" XP";
+        if(next){
+          var prevXp = rank.xp, span = next.xp - prevXp, prog = Math.round(((xp-prevXp)/span)*100);
+          if($("xpFill")) $("xpFill").style.width = Math.max(0,Math.min(100,prog))+"%";
+          if($("xpBarWrap")) $("xpBarWrap").setAttribute("aria-valuenow", prog);
+          if($("xpNextLabel")) $("xpNextLabel").textContent = "Siguiente: "+next.nombre+" a los "+next.xp+" XP · "+prog+"%";
+          if($("xpRankNext")) $("xpRankNext").textContent = "Te faltan "+(next.xp-xp)+" XP para "+next.nombre+".";
+        } else {
+          if($("xpFill")) $("xpFill").style.width = "100%";
+          if($("xpNextLabel")) $("xpNextLabel").textContent = "Legend · Nivel máximo";
+          if($("xpRankNext")) $("xpRankNext").textContent = "Has alcanzado Legend. Mantén el 30/30.";
+        }
         /* rangos */
-        var rg = $("rankGrid"); rg.innerHTML = "";
-        RANKS.slice(1).forEach(function(r){
+        var rg = $("rankGrid"); if(rg){ rg.innerHTML = "";
+        RANKS.forEach(function(r){
           var card = document.createElement("div");
-          card.className = "rank-card" + (best >= r.dias ? " unlocked" : "") + (rank === r ? " current" : "");
-          card.innerHTML = '<div class="days">'+r.dias+' días</div><div class="rname"></div><div class="rdesc"></div>';
+          card.className = "rank-card" + (xp >= r.xp ? " unlocked" : "") + (rank === r ? " current" : "");
+          card.innerHTML = '<div class="days">'+r.xp+' XP</div><div class="rname"></div><div class="rdesc"></div>';
           card.querySelector(".rname").textContent = r.nombre;
-          card.querySelector(".rdesc").textContent = (best >= r.dias ? "Desbloqueado · " : "Bloqueado · ") + r.desc;
+          card.querySelector(".rdesc").textContent = (xp >= r.xp ? "Desbloqueado · " : "Bloqueado · ") + r.desc;
           rg.appendChild(card);
-        });
+        }); }
+        renderDashboardExtras(xp, rank);
+      }
+
+      function confettiBurst(){
+        if(reduced) return;
+        var colors=["#c8102e","#e8b33c","#f5f2ec","#7d0a1e"];
+        for(var i=0;i<36;i++){
+          var e=document.createElement("div"); e.className="confetti"; e.style.background=colors[i%colors.length];
+          e.style.left=(45+Math.random()*10)+"%"; e.style.top="38%";
+          document.body.appendChild(e);
+          var dx=(Math.random()*520-260), dy=(Math.random()*420-160);
+          e.animate([{transform:"translate(0,0) rotate(0deg)",opacity:1},{transform:"translate("+dx+"px,"+dy+"px) rotate("+(Math.random()*540-270)+"deg)",opacity:0}],{duration:1100+Math.random()*700,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=(function(el){return function(){el.remove();};})(e);
+        }
+      }
+      function showCelebration(title, text, icon){
+        var m=$("celebrationModal"); if(!m) return;
+        $("celebTitle").textContent=title; $("celebText").textContent=text; $("celebIcon").textContent=icon||"🏆";
+        var xp=totalXP(), done=doneCount(), best=bestStreak(), rank=rankForXP(xp);
+        $("celebStats").innerHTML="<b>Resumen:</b> "+done+"/30 días · "+Math.round(done/30*100)+"% · Racha actual "+currentStreak()+" · Mejor racha "+best+"<br><b>XP:</b> "+xp+" · <b>Rango:</b> "+rank.nombre+" · <b>Insignias:</b> "+unlockedBadgesCount()+"/"+BADGES.length;
+        m.hidden=false; confettiBurst();
+      }
+      function renderDashboardExtras(xp, rank){
+        xp = (typeof xp==="number")?xp:totalXP();
+        var done=doneCount(), pct=Math.round(done/30*100), streak=currentStreak(), best=bestStreak(), pending=30-done, weeks=weeksCompleteFrom(state.done), badges=unlockedBadgesCount();
+        if($("statDone")) $("statDone").innerHTML=done+'<span style="font-size:18px;color:var(--muted)"> /30</span>';
+        if($("statDoneSub")) $("statDoneSub").textContent=done===0?"Empieza hoy con el día 1":done===30?"Reto cerrado: 30 de 30":"Vas por el día "+dayIndex()+" del reto";
+        if($("statPct")) $("statPct").textContent=pct+"%";
+        if($("statStreak")) $("statStreak").textContent=streak;
+        if($("statStreakSub")) $("statStreakSub").textContent=streak>0?"No lo rompas hoy: sella el día "+dayIndex():"Enciende la llama sellando hoy";
+        if($("statBest")) $("statBest").textContent=best;
+        if($("statPending")) $("statPending").textContent=pending;
+        if($("statPendingSub")) $("statPendingSub").textContent=pending===0?"Nada pendiente: graduación":"Te quedan "+pending+" misiones en este ciclo";
+        if($("statXP")) $("statXP").textContent=xp;
+        if($("statWeeks")) $("statWeeks").innerHTML=weeks+'<span style="font-size:18px;color:var(--muted)"> /4</span>';
+        if($("statBadges")) $("statBadges").innerHTML=badges+'<span style="font-size:18px;color:var(--muted)"> /'+BADGES.length+'</span>';
+        /* badges */
+        var bg=$("badgeGrid"); if(bg){ bg.innerHTML=""; BADGES.forEach(function(b){ var un=badgeUnlocked(b); var el=document.createElement("div"); el.className="badge"+(un?" unlocked":""); el.innerHTML='<div class="ico"></div><div class="bname"></div><div class="bdesc"></div><div class="bstate"></div>'; el.querySelector(".ico").textContent=b.ico; el.querySelector(".bname").textContent=b.name; el.querySelector(".bdesc").textContent=b.desc; el.querySelector(".bstate").textContent=un?"Desbloqueada ✓":"Bloqueada"; bg.appendChild(el); }); }
+        /* weekly challenges */
+        var wl=$("weekList"); if(wl){ wl.innerHTML=""; for(var w=1;w<=4;w++){ (function(w){ var start=(w-1)*7+1, cnt=0; for(var n=start;n<start+7;n++) if(state.done[n]) cnt++; var complete=cnt===7; var row=document.createElement("div"); row.className="week-row"+(complete?" done":""); var left=document.createElement("div"); left.innerHTML='<div class="wtitle"></div><div class="wdesc"></div><div class="mini-bar"><i style="width:'+Math.round(cnt/7*100)+'%"></i></div>'; left.querySelector(".wtitle").textContent="Semana "+w+" · "+(w===1?"Cimientos":w===2?"Volumen":w===3?"Intensidad":"Disciplina")+(complete?" · Perfecta ✓":""); left.querySelector(".wdesc").textContent=cnt+" de 7 días sellados"+(complete?" · Bonus aplicado en tu XP":" · Completa los 7 para el bonus"); var right=document.createElement("div"); right.className="reward"; right.innerHTML="+150 XP<small>Semana entera</small>"; row.appendChild(left); row.appendChild(right); wl.appendChild(row); })(w); } }
+        /* special objectives */
+        var ctx={done:done,best:best,xp:xp,weeks:weeks};
+        var ol=$("objList"); if(ol){ ol.innerHTML=""; SPECIAL_OBJECTIVES.forEach(function(o){ var doneO=o.target(ctx); var li=document.createElement("li"); if(doneO) li.className="done"; li.innerHTML='<span class="obj-dot">'+(doneO?"✓":"")+'</span><span><b></b><br><small style="color:var(--muted)"></small></span>'; li.querySelector("b").textContent=o.label; li.querySelector("small").textContent=o.prog(ctx)+(doneO?" · Completado":""); ol.appendChild(li); }); }
+        /* retos hoy */
+        var cur=dayIndex(), d=DAYS[cur-1], checked=(state.tasks[cur]||[]).filter(Boolean).length;
+        if($("chTodayTitle")) $("chTodayTitle").textContent=(d.tipo==="rest"?"Recuperación activa · Día ":"Reto diario · Día ")+cur+" — "+d.t;
+        if($("chTodayDesc")) $("chTodayDesc").textContent=d.tipo==="rest"?"Hoy toca recuperar en movimiento. Cuenta igual para racha y XP (70 XP) y protege la siguiente sesión.":"Completa las 3 tareas y el reto extra opcional (+20 XP). La XP solo se suma al sellar el día, una sola vez.";
+        if($("chTodayBar")) $("chTodayBar").style.width=Math.round(checked/3*100)+"%";
+        if($("chTodayMeta")) $("chTodayMeta").textContent=checked+" de 3 tareas marcadas"+(isDone(cur)?" · Día sellado ✓":"");
+        if($("chRecoveryNote")) $("chRecoveryNote").textContent=d.tipo==="rest"?"Día de recuperación activa: no es día libre, es parte del plan.":"Próximo descanso activo: busca los días en dorado en el calendario (4, 7, 11, 14, 18, 21, 25, 28 y 30).";
+        /* final panel */
+        var fin=$("final"); if(fin){ if(done===30){ fin.hidden=false; if($("finalXP")) $("finalXP").textContent=xp; if($("finalBest")) $("finalBest").textContent=best; if($("finalBadges")) $("finalBadges").textContent=badges+"/"+BADGES.length; if($("finalRank")) $("finalRank").textContent="Rango "+rankForXP(xp).nombre; } else { fin.hidden=true; } }
       }
 
       /* ---------- Render: misión de hoy ---------- */
@@ -912,19 +1225,30 @@
             if(isDone(cur)){ toast("Este día ya está sellado."); return; }
             var arr = state.tasks[cur] || [];
             arr[i] = !arr[i];
-            state.tasks[cur] = arr; save(); renderToday(); renderCaption();
+            state.tasks[cur] = arr; save(); renderToday(); renderCaption(); renderDashboardExtras();
           });
           li.appendChild(btn); list.appendChild(li);
         });
+        /* reto extra diario */
+        var exText=$("dailyExtraText"), exBtn=$("dailyExtraBtn");
+        if(exText) exText.textContent=DAILY_EXTRA[cur-1]||"";
+        if(exBtn){
+          var hasBonus=!!state.bonus[cur];
+          exBtn.textContent=done ? (hasBonus?"Reto extra completado ✓ (+20 XP)":"Día sellado sin reto extra") : (hasBonus?"Reto extra marcado ✓ · +20 XP al sellar":"Marcar reto extra");
+          exBtn.disabled=done;
+          exBtn.style.borderColor=hasBonus?"var(--gold)":"";
+          exBtn.style.color=hasBonus?"var(--gold)":"";
+        }
+        if(d.tipo==="rest" && $("todayTag")) $("todayTag").textContent="DÍA "+cur+" / 30 · RECUPERACIÓN ACTIVA · "+weekNames[cur].toUpperCase();
         var btn = $("completeBtn"), st = $("todayState");
         if(done){
-          btn.textContent = "Día completado ✓"; btn.disabled = true;
-          st.textContent = "Sellado. Vuelve mañana para el día "+Math.min(30,cur+1)+".";
+          btn.textContent = "Día completado ✓ · +"+(xpForDay(cur)+(state.bonus[cur]?20:0))+" XP"; btn.disabled = true;
+          st.textContent = "Sellado. Vuelve mañana para el día "+Math.min(30,cur+1)+". XP total: "+totalXP()+".";
         } else {
           var all = d.tareas.every(function(_, i){ return (state.tasks[cur]||[])[i]; });
           btn.disabled = !all;
-          btn.textContent = all ? "Sellar el día "+cur : "Completa las 3 tareas para sellar el día";
-          st.textContent = all ? "Todo hecho. Sella el día y suma racha." : "";
+          btn.textContent = all ? "Sellar el día "+cur+" · +"+(xpForDay(cur)+(state.bonus[cur]?20:0))+" XP" : "Completa las 3 tareas para sellar el día";
+          st.textContent = all ? "Todo hecho. Sella el día y suma racha y XP (una sola vez)." : "";
         }
       }
 
@@ -952,7 +1276,7 @@
           cell.className = cls;
           cell.setAttribute("aria-label", "Día "+n+": "+d.t+(isDone(n)?" (completado)":n===cur?" (hoy)":""));
           cell.innerHTML = (isDone(n) ? '<svg class="check" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
-            '<span class="n">'+n+'</span><span class="t">'+(d.tipo==="rest"?"Descanso":"Entreno")+'</span>';
+            '<span class="n">'+n+'</span><span class="t">'+(d.tipo==="rest"?"Recuperación":"Entreno")+'</span><span class="t" style="color:var(--gold)">'+xpForDay(n)+' XP</span>';
           cell.addEventListener("click", function(){ showDetail(n); });
           grid.appendChild(cell);
         });
@@ -992,7 +1316,8 @@
         var cv = $("shareCanvas"), ctx = cv.getContext("2d");
         var W = 1080, H = 1350;
         var streak = currentStreak(), best = bestStreak(), done = doneCount(), cur = dayIndex();
-        var rank = rankFor(best);
+        var xp = totalXP();
+        var rank = rankForXP(xp);
         ctx.fillStyle = "#0a0a0b"; ctx.fillRect(0,0,W,H);
         if(heroImg.complete && heroImg.naturalWidth){
           var ih = 560, iw = W;
@@ -1035,10 +1360,10 @@
         var name = (state.name || "").trim();
         if(name) ctx.fillText(name.toUpperCase().slice(0,22), 64, 1075);
         ctx.font = "600 40px Archivo, sans-serif"; ctx.fillStyle = "#a7a29a";
-        ctx.fillText("Día "+cur+" de 30 · "+done+(done===1?" día completado":" días completados"), 64, 1140);
+        ctx.fillText("Día "+cur+" de 30 · "+done+(done===1?" día completado":" días completados")+" · "+Math.round(done/30*100)+"%", 64, 1140);
         ctx.fillStyle = "#e8b33c";
         ctx.font = "400 52px Anton, Archivo, sans-serif";
-        ctx.fillText("RANGO: "+rank.nombre.toUpperCase(), 64, 1215);
+        ctx.fillText(rank.nombre.toUpperCase()+" · "+xp+" XP · "+unlockedBadgesCount()+"/"+BADGES.length+" INSIGNIAS", 64, 1215);
         /* barra */
         ctx.fillStyle = "#26262b"; roundRect(ctx, 64, 1252, W-128, 22, 11); ctx.fill();
         ctx.fillStyle = "#c8102e";
@@ -1053,11 +1378,11 @@
       }
 
       function captionText(){
-        var streak = currentStreak(), done = doneCount(), cur = dayIndex();
+        var streak = currentStreak(), done = doneCount(), cur = dayIndex(), xp=totalXP();
         var name = (state.name || "").trim();
         return (name ? name+" · " : "")+"Día "+cur+"/30 del RETO DARK MUSCLE 🔥\n" +
-          "Racha: "+streak+" "+(streak===1?"día":"días")+" sin fallar · "+done+(done===1?" día completado":" días completados")+"\n" +
-          "Rango: "+rankFor(bestStreak()).nombre+"\n\n" +
+          "Racha: "+streak+" "+(streak===1?"día":"días")+" sin fallar · "+done+(done===1?" día completado":" días completados")+" ("+Math.round(done/30*100)+"%)\n" +
+          "XP: "+xp+" · Rango: "+rankForXP(xp).nombre+" · Insignias: "+unlockedBadgesCount()+"/"+BADGES.length+"\n\n" +
           "Sin excusas. Solo trabajo diario.\n" +
           "#DarkMuscle #Reto30Dias #SinExcusas #Culturismo #Disciplina";
       }
@@ -1113,14 +1438,46 @@
       }
 
       /* ================= EVENTOS ================= */
+      /* Reto extra diario: toggle antes de sellar, +20 XP solo si el día se sella (XP determinista) */
+      if($("dailyExtraBtn")) $("dailyExtraBtn").addEventListener("click", function(){
+        var cur=dayIndex(); if(isDone(cur)){ toast("Este día ya está sellado."); return; }
+        state.bonus[cur]=!state.bonus[cur]; if(!state.bonus[cur]) delete state.bonus[cur];
+        save(); renderToday(); renderStreak(false);
+        toast(state.bonus[cur]?"Reto extra marcado: +20 XP al sellar el día.":"Reto extra desmarcado.");
+      });
+      if($("celebClose")) $("celebClose").addEventListener("click", function(){ $("celebrationModal").hidden=true; });
+      if($("celebrationModal")) $("celebrationModal").addEventListener("click", function(e){ if(e.target===this) this.hidden=true; });
+      document.addEventListener("keydown", function(e){ if(e.key==="Escape" && $("celebrationModal")) $("celebrationModal").hidden=true; });
+      if($("finalShareBtn")) $("finalShareBtn").addEventListener("click", function(){ $("downloadCard").click(); document.getElementById("compartir").scrollIntoView({behavior:reduced?"auto":"smooth"}); });
+      /* Nav activa al hacer scroll (microinteracción) */
+      (function(){
+        var links=document.querySelectorAll("#topNav a");
+        function onScroll(){ var y=window.scrollY+120, curLink=null; links.forEach(function(a){ var id=a.getAttribute("href"); if(id && id.charAt(0)==="#"){ var el=document.querySelector(id); if(el && el.offsetTop<=y) curLink=a; } }); links.forEach(function(a){ a.classList.toggle("active", a===curLink); }); }
+        window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+      })();
       $("completeBtn").addEventListener("click", function(){
         var cur = dayIndex();
-        if(isDone(cur)) return;
+        if(isDone(cur)) return; /* guard anti-duplicado XP: si ya está sellado, no suma nada */
+        var prevRank = rankForXP(totalXP()).nombre;
+        var prevWeeks = weeksCompleteFrom(state.done);
         state.done[cur] = true; save();
         renderAll(true); embers();
-        var streak = currentStreak();
-        if(doneCount() === 30) toast("¡RETO COMPLETADO! 30 de 30. Leyenda Dark Muscle.");
-        else toast("Día "+cur+" sellado. Racha: "+streak+" "+(streak===1?"día":"días")+".");
+        var streak = currentStreak(), xpNow=totalXP(), newRank=rankForXP(xpNow).nombre, newWeeks=weeksCompleteFrom(state.done);
+        var gained = xpForDay(cur)+(state.bonus[cur]?20:0)+((newWeeks>prevWeeks)?150:0)+((doneCount()===30)?300:0);
+        if(doneCount() === 30){
+          state.seenRank=newRank; save();
+          showCelebration("¡Reto completado 30/30!", "Has ganado +"+gained+" XP en el cierre y alcanzado "+newRank+" con "+xpNow+" XP. Descarga tu tarjeta final premium y compártela.", "🏆");
+          toast("¡RETO COMPLETADO! 30 de 30 · "+xpNow+" XP · "+newRank);
+        } else if(newRank!==prevRank){
+          state.seenRank=newRank; save();
+          showCelebration("¡Nuevo rango: "+newRank+"!", "Recompensa visual desbloqueada. Has sumado +"+gained+" XP y ya tienes "+xpNow+" XP. Tu insignia de rango brilla en dorado en el panel.", "⭐");
+          toast("¡Nuevo rango "+newRank+"! +"+gained+" XP · Total "+xpNow+" XP");
+        } else if(newWeeks>prevWeeks){
+          showCelebration("¡Semana perfecta!", "7 de 7 en la semana. Bonus de +150 XP aplicado (total +"+gained+" XP hoy). Insignia semanal desbloqueada.", "👑");
+          toast("Semana perfecta: +"+gained+" XP · Racha "+streak);
+        } else {
+          toast("Día "+cur+" sellado · +"+gained+" XP · Racha: "+streak+" "+(streak===1?"día":"días")+" · Total "+xpNow+" XP");
+        }
         document.getElementById("racha").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
       });
       function goShare(){
@@ -1133,7 +1490,7 @@
         a.download = "dark-muscle-reto-dia"+dayIndex()+"-racha"+currentStreak()+".png";
         a.href = $("shareCanvas").toDataURL("image/png");
         a.click();
-        toast("Tarjeta descargada. Súbela a tus historias.");
+        toast("Tarjeta descargada. Súbela a Instagram.");
       });
       $("copyCaption").addEventListener("click", function(){
         var text = captionText();
@@ -1158,10 +1515,11 @@
         state.name = nameInput.value; save(); drawCard(); renderCaption();
       });
       function doReset(){
-        state = { start: todayStr(), name: state.name, done:{}, tasks:{} };
+        state = { start: todayStr(), name: state.name, done:{}, tasks:{}, bonus:{}, seenRank:"Rookie" };
         save(); selectedDay = null; $("dayDetail").hidden = true;
+        if($("celebrationModal")) $("celebrationModal").hidden=true;
         renderAll(false);
-        toast("Reto reiniciado. Día 1: hoy. A por la racha.");
+        toast("Reto reiniciado con confirmación. Día 1: hoy · 0 XP · Rookie. A por la racha.");
       }
       /* Reinicio con doble toque de confirmación; lo comparten el botón de
          las normas y el del aviso de racha perdida. */
